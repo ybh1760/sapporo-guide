@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삿포로 겨울 여행 안내서</title>
+<meta name="description" content="2026년 12월 12~15일 삿포로·비에이·오타루 3박 4일 안내서. 일정, 비용과 현금 비율, 준비물, 지금 살 것.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=DM+Mono:wght@400;500&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* 방향: 눈밭 위의 인쇄물. 얼음빛 종이, 검은 잉크, 코발트 한 색. 큰 글자가 길잡이, 본문은 한 줄씩. 한 번에 한 쪽. */
+:root{
+  --paper:#eef1f2; --sheet:#ffffff; --ink:#0d0e12; --mute:#6a7078; --rule:#0d0e12; --hair:#cfd5d9;
+  --pop:#1f3cff; --pop-ink:#ffffff; --tint:#e3e8ff;
+  --display:"Black Han Sans","Gothic A1",sans-serif;
+  --body:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0b0d13; --sheet:#12151e; --ink:#f1f3f5; --mute:#8f97a3; --rule:#f1f3f5; --hair:#2a2f3b;
+    --pop:#6f86ff; --pop-ink:#0b0d13; --tint:#1a2046;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0b0d13; --sheet:#12151e; --ink:#f1f3f5; --mute:#8f97a3; --rule:#f1f3f5; --hair:#2a2f3b;
+  --pop:#6f86ff; --pop-ink:#0b0d13; --tint:#1a2046;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;word-break:keep-all}
+a{color:inherit}
+p,h1,h2,h3,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+
+/* 위쪽 쪽 번호 */
+nav.idx{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:2px solid var(--rule);display:flex;gap:0;overflow-x:auto;margin:0 -20px;padding:0 20px}
+nav.idx a{flex:1 0 auto;text-decoration:none;padding:12px 10px 10px;display:flex;gap:8px;align-items:baseline;font-weight:800;font-size:.9rem;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap}
+nav.idx a i{font-family:var(--mono);font-style:normal;font-weight:500;font-size:.75rem}
+nav.idx a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--pop)}
+
+.page{padding:36px 0 0;display:flex;flex-direction:column;gap:36px}
+.js .page{display:none}
+.js .page.on{display:flex;animation:in .35s ease both}
+@keyframes in{from{opacity:.0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .page.on{animation:none}}
+
+/* 장 머리 */
+.head{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end}
+.head .no{font-family:var(--display);font-size:clamp(4.5rem,17vw,9rem);line-height:.8;color:var(--pop)}
+.head h2{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,9vw,4.6rem);line-height:.95;letter-spacing:-.01em;text-wrap:balance}
+.head p{grid-column:1/-1;color:var(--mute);font-size:1rem;max-width:44ch;padding-top:10px}
+
+.label{font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.say{border-left:6px solid var(--pop);padding:4px 0 4px 16px;font-weight:600;font-size:1.05rem;line-height:1.5;max-width:46ch}
+.say .label{display:block;margin-bottom:4px;color:var(--pop)}
+.fine{font-size:.85rem;color:var(--mute);max-width:60ch}
+.next{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--rule);padding-top:14px;margin-top:8px;font-weight:800}
+.next a{text-decoration:none}
+.next a:hover{color:var(--pop)}
+.next .mono{font-weight:400;color:var(--mute);font-size:.8rem}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+
+/* 표지 */
+.cover{gap:28px}
+.cover .kicker{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cover h1{font-family:var(--display);font-weight:400;font-size:clamp(4rem,21vw,12.5rem);line-height:.82;letter-spacing:-.02em;margin-left:-.04em}
+.cover h1 span{display:block;color:var(--pop)}
+.cover .sub{font-family:var(--display);font-size:clamp(1.5rem,5.5vw,2.6rem);line-height:1.1}
+.route{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:800;font-size:1rem;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:14px 0}
+.route b{font-family:var(--mono);font-weight:400;color:var(--pop)}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--rule)}
+.keys li{padding:14px 14px 16px;border-right:2px solid var(--rule);display:flex;flex-direction:column;gap:6px;min-width:0}
+.keys li:last-child{border-right:0}
+.keys .t{font-family:var(--display);font-size:clamp(1.6rem,5vw,2.5rem);line-height:1}
+.keys .w{font-size:.85rem;font-weight:600;line-height:1.35}
+.toc a{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair);text-decoration:none}
+.toc a:hover .n,.toc a:hover .arrow{color:var(--pop)}
+.toc .n{font-family:var(--display);font-size:2rem;line-height:1}
+.toc .h{font-weight:800;font-size:1.15rem}
+.toc .d{display:block;font-weight:400;font-size:.875rem;color:var(--mute)}
+.toc .arrow{font-family:var(--mono);font-size:1.2rem}
+
+/* 일정 */
+.day{display:grid;grid-template-columns:150px 1fr 220px;gap:10px 28px;border-top:2px solid var(--rule);padding-top:16px}
+.day .side{display:flex;flex-direction:column;gap:4px}
+.day .d{font-family:var(--display);font-size:4.2rem;line-height:.85}
+.day .d small{font-family:var(--mono);font-size:.8rem;color:var(--mute);display:block;margin-top:10px;letter-spacing:.04em}
+.day h3{font-family:var(--body);font-weight:800;font-size:1.05rem;line-height:1.3;margin-top:6px}
+.tl li{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair)}
+.tl li:last-child{border-bottom:0}
+.tl time{font-family:var(--mono);font-size:.95rem;color:var(--mute)}
+.tl .w{font-weight:600;font-size:1.05rem;line-height:1.35}
+.tl .w small{display:block;font-weight:400;font-size:.85rem;color:var(--mute);margin-top:1px}
+.tl li.fix time{color:var(--pop-ink);background:var(--pop);padding:2px 6px;border-radius:3px;justify-self:start;font-weight:500}
+.tl li.fix .w{font-weight:800}
+.day .say{grid-column:2}
+.legend{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--mute)}
+.legend i{font-family:var(--mono);font-style:normal;background:var(--pop);color:var(--pop-ink);padding:2px 6px;border-radius:3px;font-size:.8rem}
+
+/* 비용 */
+.big{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--rule)}
+.big > div{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.big > div + div{border-left:2px solid var(--rule)}
+.big .v{font-family:var(--display);font-size:clamp(2.6rem,10vw,5rem);line-height:.9}
+.big .v em{font-style:normal;font-size:.45em;margin-left:.1em}
+.big .pop{background:var(--pop);color:var(--pop-ink)}
+.big .pop .label{color:inherit;opacity:.8}
+.big .k{font-size:.9rem;font-weight:600}
+.split{display:flex;height:56px;border:2px solid var(--rule)}
+.split span{display:flex;align-items:center;padding:0 14px;font-weight:800;font-size:.95rem;white-space:nowrap;overflow:hidden}
+.split .cash{width:32%;background:var(--ink);color:var(--sheet)}
+.split .card{width:68%;background:var(--tint);color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--rule);padding-bottom:8px}
+.cols h3 .mono{font-size:1rem}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair);font-weight:600}
+.rows li small{display:block;font-weight:400;font-size:.8rem;color:var(--mute)}
+.rows .mono{white-space:nowrap}
+.rows li.sum{border-bottom:0;border-top:2px solid var(--rule);font-weight:800;font-size:1.1rem}
+
+.menu .rows li > span:first-child{min-width:0}
+.menu h3 .mono{font-size:.8rem;color:var(--mute)}
+.rows li .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;font-weight:500;background:var(--pop);color:var(--pop-ink);padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:2px}
+
+/* 지도 */
+.days{display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--rule);align-self:flex-start}
+.days button{font:inherit;font-family:var(--mono);font-size:.9rem;color:var(--ink);background:none;border:0;border-right:2px solid var(--rule);border-radius:0;padding:9px 14px;cursor:pointer}
+.days button:last-child{border-right:0}
+.days button[aria-pressed="true"]{background:var(--pop);color:var(--pop-ink)}
+.mapbox{height:min(62vh,520px);min-height:340px;border:2px solid var(--rule);background:var(--tint);z-index:0}
+.mapfail{padding:18px;font-size:.95rem;max-width:40ch}
+.pin{background:var(--pop);color:var(--pop-ink);border:2px solid var(--sheet);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.78rem;box-shadow:0 0 0 1px var(--pop)}
+.pin b{font-weight:500}
+.leaflet-container{font-family:var(--body)}
+.mapbox .leaflet-tile-pane{filter:grayscale(1) contrast(1.05)}
+@media (prefers-color-scheme:dark){.mapbox .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.9) contrast(.9)}}
+.stops{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.stops li{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--hair)}
+.stops .no{font-family:var(--mono);font-size:.85rem;color:var(--mute)}
+.stops .no i{font-style:normal;background:var(--pop);color:var(--pop-ink);border-radius:50%;display:inline-grid;place-items:center;width:20px;height:20px;font-size:.72rem;margin-left:6px}
+.stops a{font-weight:600;text-decoration:none}
+.stops a:hover{color:var(--pop)}
+.stops small{display:block;font-weight:400;font-size:.82rem;color:var(--mute)}
+
+/* 체크 목록 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px 28px}
+.grp h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1;border-bottom:2px solid var(--rule);padding-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
+.grp h3 .mono{font-size:.8rem;color:var(--mute)}
+.chk label{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--hair);cursor:pointer;font-weight:600;font-size:1.02rem;line-height:1.35}
+.chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--ink);border-radius:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--pop);border-color:var(--pop)}
+.chk input:checked::after{content:"";width:10px;height:5px;border-left:3px solid var(--pop-ink);border-bottom:3px solid var(--pop-ink);transform:rotate(-45deg) translateY(-1px)}
+.chk input:checked + span{color:var(--mute);text-decoration:line-through}
+.chk small{display:block;font-weight:400;font-size:.82rem;color:var(--mute)}
+.when{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--rule)}
+.when .grp{padding:16px 16px 6px;min-width:0}
+.when .grp + .grp{border-left:2px solid var(--rule)}
+.when .grp.now{background:var(--tint)}
+.when .grp h3{font-size:1.9rem;border:0;padding:0;display:block}
+.when .grp .label{display:block;margin:6px 0 8px}
+.when .chk label:last-child{border-bottom:0}
+.med li{padding:10px 0 10px 34px;border-bottom:1px solid var(--hair);font-weight:600;position:relative;font-size:1rem}
+.med li b{position:absolute;left:0;top:10px;font-family:var(--mono);font-weight:500;color:var(--pop)}
+button.reset{font:inherit;font-family:var(--mono);font-size:.8rem;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:0;padding:6px 12px;cursor:pointer;align-self:flex-start}
+button.reset:hover{background:var(--ink);color:var(--sheet)}
+
+.bud{grid-column:3;grid-row:1 / span 2;align-self:start;border:2px solid var(--rule);padding:14px 14px 10px;min-width:0}
+.bud .v{font-family:var(--display);font-size:2.1rem;line-height:1;display:block;margin:6px 0 10px}
+.bud .v em{font-style:normal;font-size:.5em;margin-left:.15em}
+.bud li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--hair);font-size:.88rem;font-weight:600}
+.bud li span:last-child{font-family:var(--mono);font-weight:400;white-space:nowrap}
+.bud li.paid span:last-child{color:var(--mute)}
+.bud .pay{display:flex;margin-top:10px;font-family:var(--mono);font-size:.74rem;border:1px solid var(--rule)}
+.bud .pay span{padding:5px 7px;flex:1;white-space:nowrap}
+.bud .pay span:first-child{background:var(--ink);color:var(--sheet)}
+.bud .pay span:last-child{background:var(--tint);color:var(--ink)}
+@media (max-width:820px){
+  .day{grid-template-columns:150px 1fr}
+  .bud{grid-column:2;grid-row:auto}
+}
+@media (max-width:640px){
+  .stops{grid-template-columns:1fr}
+  .days button{padding:9px 11px}
+  .bud{grid-column:1}
+  body{font-size:16px}
+  .keys{grid-template-columns:1fr 1fr}
+  .keys li:nth-child(2){border-right:0}
+  .keys li:nth-child(-n+2){border-bottom:2px solid var(--rule)}
+  .day{grid-template-columns:1fr;gap:8px}
+  .day .side{flex-direction:row;align-items:flex-end;gap:14px}
+  .day .d{font-size:3.4rem}
+  .day .say{grid-column:1}
+  .tl li{grid-template-columns:66px 1fr;gap:10px}
+  .cols,.grid2{grid-template-columns:1fr}
+  .when{grid-template-columns:1fr}
+  .when .grp + .grp{border-left:0;border-top:2px solid var(--rule)}
+  .big{grid-template-columns:1fr}
+  .big > div + div{border-left:0;border-top:2px solid var(--rule)}
+  .split span{font-size:.8rem;padding:0 8px}
+}
+@media print{
+  nav.idx,.next,button.reset,.days,.mapbox{display:none}
+  .js .page{display:flex;break-after:page;animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="idx" aria-label="쪽 이동">
+  <a href="#cover"><i>00</i>표지</a>
+  <a href="#schedule"><i>01</i>일정</a>
+  <a href="#cost"><i>02</i>비용</a>
+  <a href="#packing"><i>03</i>준비물</a>
+  <a href="#shopping"><i>04</i>지금 살 것</a>
+  <a href="#food"><i>05</i>뭐 먹지</a>
+  <a href="#map"><i>06</i>지도</a>
+</nav>
+
+<!-- 00 표지 -->
+<section class="page cover" id="cover">
+  <div class="kicker"><span class="label">Winter guide · 2명</span><span class="label">2026.12.12 토 — 12.15 화</span></div>
+  <h1>SAP<br>PORO<span>눈.</span></h1>
+  <p class="sub">삿포로 겨울 여행 안내서</p>
+  <p class="route">인천 <b>→</b> 삿포로 <b>→</b> 비에이 <b>→</b> 오타루 <b>→</b> 아사리가와 온천 <b>→</b> 인천</p>
+
+  <div>
+    <p class="label" style="margin-bottom:8px">이 네 번만 지키면 됩니다</p>
+    <ul class="keys">
+      <li><span class="label">12.13 일</span><span class="t">집합</span><span class="w">비에이 투어 버스</span></li>
+      <li><span class="label">12.14 월</span><span class="t mono">09:10</span><span class="w">병원에서 약 수령</span></li>
+      <li><span class="label">12.14 월</span><span class="t mono">17:05</span><span class="w">오타루역 앞 버스</span></li>
+      <li><span class="label">12.15 화</span><span class="t mono">09:11</span><span class="w">호텔 앞 버스</span></li>
+    </ul>
+  </div>
+
+  <ol class="toc">
+    <li><a href="#schedule"><span class="n">01</span><span class="h">일정<span class="d">날짜별 시간표</span></span><span class="arrow">→</span></a></li>
+    <li><a href="#cost"><span class="n">02</span><span class="h">비용<span class="d">환전 5만 엔, 나머지는 카드</span></span><span class="arrow">→</span></a></li>
+    <li><a href="#packing"><span class="n">03</span><span class="h">준비물<span class="d">체크리스트 30개</span></span><span class="arrow">→</span></a></li>
+    <li><a href="#shopping"><span class="n">04</span><span class="h">지금 살 것<span class="d">오늘 주문할 것부터</span></span><span class="arrow">→</span></a></li>
+    <li><a href="#food"><span class="n">05</span><span class="h">뭐 먹지<span class="d">정해 둔 메뉴는 없습니다. 고르는 목록</span></span><span class="arrow">→</span></a></li>
+    <li><a href="#map"><span class="n">06</span><span class="h">지도<span class="d">날짜별로 가는 곳</span></span><span class="arrow">→</span></a></li>
+  </ol>
+</section>
+
+<!-- 01 일정 -->
+<section class="page" id="schedule">
+  <div class="head"><span class="no">01</span><h2>일정</h2><p>삿포로 2박, 온천 1박. 하루에 큰 일 하나씩만 넣었습니다. 오른쪽은 그날 현지에서 쓰는 돈입니다.</p></div>
+  <p class="legend"><i>09:10</i> 파란 시각은 놓치면 안 됩니다.</p>
+
+  <article class="day">
+    <div class="side"><span class="d">12<small>12.12 SAT</small></span><h3>도착, 그리고 시내의 밤</h3></div>
+    <ol class="tl">
+      <li class="fix"><time>08:00</time><span class="w">인천공항 제1터미널 도착</span></li>
+      <li class="fix"><time>10:05</time><span class="w">WE531 출발<small>2시간 40분</small></span></li>
+      <li><time>12:45</time><span class="w">신치토세 공항 도착</span></li>
+      <li><time>14:00</time><span class="w">JR로 삿포로역<small>37분 · 1,230엔</small></span></li>
+      <li><time>15:30</time><span class="w">숙소 체크인</span></li>
+      <li><time>17:00</time><span class="w">저녁 식사<small>메뉴는 <a href="#food">05 뭐 먹지</a>에서</small></span></li>
+      <li><time>18:30</time><span class="w">오도리공원 크리스마스 마켓</span></li>
+      <li><time>20:00</time><span class="w">스스키노 니카 간판, 그리고 숙소</span></li>
+    </ol>
+    <p class="say"><span class="label">Guide</span>욕심내지 않는 날. 내일이 종일 투어라 일찍 자는 게 오늘의 일정입니다.</p>
+    <aside class="bud" aria-label="이날 예산"><span class="label">이날 예산 · 2명</span><span class="v">9,480<em>엔</em></span><ul><li><span>JR, 지하철</span><span>2,880</span></li><li><span>저녁</span><span>3,600</span></li><li><span>마켓 간식</span><span>3,000</span></li><li class="paid"><span>항공권</span><span>결제 완료</span></li></ul><div class="pay"><span>현금 5,880</span><span>카드 3,600</span></div></aside>
+  </article>
+
+  <article class="day">
+    <div class="side"><span class="d">13<small>12.13 SUN</small></span><h3>비에이 설원</h3></div>
+    <ol class="tl">
+      <li class="fix"><time>집합</time><span class="w">투어 버스 타기<small>시각과 장소는 전날 안내 메시지로 다시 확인</small></span></li>
+      <li><time>낮</time><span class="w">크리스마스 나무<small>20~30분을 들판에서 보냅니다. 가장 추운 순간.</small></span></li>
+      <li><time>낮</time><span class="w">탁신관 자작나무 숲<small>길 밖 숲은 사유지</small></span></li>
+      <li><time>낮</time><span class="w">비에이에서 점심, 흰수염 폭포</span></li>
+      <li><time>저녁</time><span class="w">삿포로로 돌아와 저녁 식사</span></li>
+    </ol>
+    <p class="say"><span class="label">Guide</span>버스에서 내리기 전에 핫팩을 뜯고 장갑을 끼세요. 화장실은 타기 전에.</p>
+    <aside class="bud" aria-label="이날 예산"><span class="label">이날 예산 · 2명</span><span class="v">16,340<em>엔</em></span><ul><li><span>지하철</span><span>840</span></li><li><span>아침</span><span>1,500</span></li><li><span>점심</span><span>4,000</span></li><li><span>저녁</span><span>10,000</span></li><li class="paid"><span>버스 투어</span><span>결제 완료</span></li></ul><div class="pay"><span>현금 4,840</span><span>카드 11,500</span></div></aside>
+  </article>
+
+  <article class="day">
+    <div class="side"><span class="d">14<small>12.14 MON</small></span><h3>병원, 오타루, 료칸</h3></div>
+    <ol class="tl">
+      <li><time>08:30</time><span class="w">체크아웃, 짐 들고 출발</span></li>
+      <li class="fix"><time>09:10</time><span class="w">유신 내과에서 약 수령<small>09:10~11:45 · 여권 필수 · 결제는 12.11에 끝남 · 통관 서류 함께 받기</small></span></li>
+      <li><time>10:30</time><span class="w">JR로 오타루<small>32~36분 · 800엔</small></span></li>
+      <li><time>11:15</time><span class="w">오타루역 코인 로커<small>약은 넣지 말고 들고 다니기</small></span></li>
+      <li><time>11:30</time><span class="w">점심 식사<small>역 옆 산카쿠 시장이 가깝습니다</small></span></li>
+      <li><time>13:00</time><span class="w">기타이치홀, 오르골당</span></li>
+      <li><time>15:30</time><span class="w">오타루 운하</span></li>
+      <li class="fix"><time>17:05</time><span class="w">오타루역 앞 주오버스 13번<small>410엔 · 놓치면 18:00</small></span></li>
+      <li><time>17:30</time><span class="w">아사리 클라세 호텔 체크인</span></li>
+      <li class="fix"><time>19:00</time><span class="w">가이세키 입장 마감<small>18시쯤 들어가면 여유</small></span></li>
+      <li><time>밤</time><span class="w">대욕장과 노천탕<small>24시까지</small></span></li>
+    </ol>
+    <p class="say"><span class="label">Guide</span>16시 30분에 알람. 운하에서 사진 찍다 버스를 놓치면 저녁이 빠듯해집니다.</p>
+    <aside class="bud" aria-label="이날 예산"><span class="label">이날 예산 · 2명</span><span class="v">26,820<em>엔</em></span><ul><li><span>아침</span><span>1,500</span></li><li><span>시내 이동, JR</span><span>2,100</span></li><li><span>코인 로커</span><span>1,400</span></li><li><span>점심</span><span>18,000</span></li><li><span>간식과 카페</span><span>3,000</span></li><li><span>주오버스</span><span>820</span></li><li class="paid"><span>약값 65,400</span><span>12.11 결제</span></li><li class="paid"><span>저녁, 숙박</span><span>결제 완료</span></li></ul><div class="pay"><span>현금 25,320</span><span>카드 1,500</span></div></aside>
+  </article>
+
+  <article class="day">
+    <div class="side"><span class="d">15<small>12.15 TUE</small></span><h3>아침 온천, 집으로</h3></div>
+    <ol class="tl">
+      <li><time>06:30</time><span class="w">아침 온천<small>5:00~9:00</small></span></li>
+      <li><time>07:30</time><span class="w">조식</span></li>
+      <li><time>08:50</time><span class="w">체크아웃</span></li>
+      <li class="fix"><time>09:11</time><span class="w">호텔 앞 주오버스<small>410엔 · 오타루칫코역 하차</small></span></li>
+      <li><time>09:40</time><span class="w">JR로 신치토세 공항<small>74분 · 1,820엔</small></span></li>
+      <li><time>11:15</time><span class="w">공항에서 점심, 기념품</span></li>
+      <li class="fix"><time>12:05</time><span class="w">탑승 수속</span></li>
+      <li class="fix"><time>14:05</time><span class="w">WE532 출발</span></li>
+      <li><time>17:30</time><span class="w">인천 도착</span></li>
+    </ol>
+    <p class="say"><span class="label">Guide</span>약은 부치는 짐 말고 기내 가방에. 9시 11분을 놓치면 9시 56분이 있습니다.</p>
+    <aside class="bud" aria-label="이날 예산"><span class="label">이날 예산 · 2명</span><span class="v">8,460<em>엔</em></span><ul><li><span>주오버스</span><span>820</span></li><li><span>JR</span><span>3,640</span></li><li><span>점심</span><span>4,000</span></li><li class="paid"><span>조식</span><span>숙박 포함</span></li></ul><div class="pay"><span>현금 4,460</span><span>카드 4,000</span></div></aside>
+  </article>
+
+  <p class="fine">시각에 "쯤"이 붙지 않은 것처럼 보여도 파란 시각 외에는 어림입니다. 주오버스 시각은 4~11월 평일 시간표 기준이라, 12월 시간표를 오타루역이나 호텔에서 한 번 확인하세요. 날짜별 예산은 2명 합계이고 네 날을 더하면 61,100엔입니다. 약값 65,400엔을 더하면 02 비용의 126,500엔과 같습니다.</p>
+  <div class="next"><a href="#cover">← 표지</a><span class="mono">01 / 06</span><a href="#cost">비용 →</a></div>
+</section>
+
+<!-- 02 비용 -->
+<section class="page" id="cost">
+  <div class="head"><span class="no">02</span><h2>비용</h2><p>2명 기준. 항공권과 버스 투어는 이미 결제해서 뺐습니다.</p></div>
+
+  <div class="big">
+    <div class="pop"><span class="label">환전할 돈</span><span class="v">5<em>만 엔</em></span><span class="k">약 41만 8천 원. 현금 몫 40,500엔 + 예비 1만 엔</span></div>
+    <div><span class="label">전체 예산</span><span class="v mono" style="font-family:var(--display)">170<em>만 원</em></span><span class="k">숙소 3박 + 현지 지출 + 약값 + 이심</span></div>
+  </div>
+
+  <div>
+    <p class="label" style="margin-bottom:8px">현지 지출과 약값 126,500엔</p>
+    <div class="split" role="img" aria-label="현금 32퍼센트, 카드 68퍼센트"><span class="cash">현금 32%</span><span class="card">카드 68%</span></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>현금 <span class="mono">40,500엔</span></h3>
+      <ul class="rows">
+        <li><span>JR과 지하철<small>교통카드도 가능</small></span><span class="mono">9,460</span></li>
+        <li><span>식사비 현금 몫<small>시장, 노점, 작은 가게</small></span><span class="mono">28,000</span></li>
+        <li><span>주오버스<small>410엔 × 2명 × 2번</small></span><span class="mono">1,640</span></li>
+        <li><span>코인 로커<small>100엔 동전</small></span><span class="mono">1,400</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>카드 <span class="mono">86,000엔</span></h3>
+      <ul class="rows">
+        <li><span>식사비 카드 몫<small>식당, 공항, 편의점</small></span><span class="mono">20,600</span></li>
+        <li><span>병원 약값<small>3개월 치 61,000 + 통관 서류 3,300 + 보관비 1,100. 12.11 온라인 진료 뒤 등록 카드로 결제</small></span><span class="mono">65,400</span></li>
+      </ul>
+      <p class="say" style="margin-top:22px"><span class="label">Guide</span>1,000엔 지폐를 넉넉히. 도착해서 편의점에서 한 번 계산하면 100엔 동전이 생깁니다.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="font-family:var(--display);font-weight:400;font-size:1.7rem;border-bottom:2px solid var(--rule);padding-bottom:8px">식사비 <span class="label" style="margin-left:8px">2명 · 48,600엔 · 메뉴는 정하지 않음</span></h3>
+    <ul class="rows">
+      <li><span>12.12 저녁</span><span class="mono">3,600</span></li>
+      <li><span>12.12 밤 간식<small>크리스마스 마켓</small></span><span class="mono">3,000</span></li>
+      <li><span>12.13 아침<small>간단히</small></span><span class="mono">1,500</span></li>
+      <li><span>12.13 점심<small>투어 중</small></span><span class="mono">4,000</span></li>
+      <li><span>12.13 저녁<small>제일 넉넉하게 잡은 끼니</small></span><span class="mono">10,000</span></li>
+      <li><span>12.14 아침<small>간단히</small></span><span class="mono">1,500</span></li>
+      <li><span>12.14 점심<small>시장 해산물 덮밥을 넉넉하게. 1명 9,000엔</small></span><span class="mono">18,000</span></li>
+      <li><span>12.14 간식과 카페</span><span class="mono">3,000</span></li>
+      <li><span>12.14 저녁, 12.15 아침</span><span class="mono">숙박 포함</span></li>
+      <li><span>12.15 점심<small>공항</small></span><span class="mono">4,000</span></li>
+      <li class="sum"><span>합계</span><span class="mono">48,600</span></li>
+    </ul>
+    <p class="say" style="margin-top:18px"><span class="label">Guide</span>끼니마다 이 금액 안에서 그날 먹고 싶은 걸 고르면 됩니다. 후보는 <a href="#food">05 뭐 먹지</a>에.</p>
+  </div>
+
+  <div>
+    <h3 style="font-family:var(--display);font-weight:400;font-size:1.7rem;border-bottom:2px solid var(--rule);padding-bottom:8px">전체 <span class="label" style="margin-left:8px">2명 · 원</span></h3>
+    <ul class="rows">
+      <li><span>삿포로 숙소 2박<small>11월 조회값</small></span><span class="mono">338,478</span></li>
+      <li><span>아사리 클라세 호텔 1박<small>저녁·아침 포함, 11월 조회값</small></span><span class="mono">288,329</span></li>
+      <li><span>현지 지출<small>126,500엔 · 100엔 = 836원. 이 중 약값 65,400엔</small></span><span class="mono">1,057,540</span></li>
+      <li><span>이심 × 2</span><span class="mono">15,000</span></li>
+      <li class="sum"><span>합계</span><span class="mono">1,699,347</span></li>
+      <li><span>예비 현금<small>10,000엔. 숙박세와 입욕세도 여기서</small></span><span class="mono">83,600</span></li>
+      <li><span>항공권, 버스 투어</span><span class="mono">결제 완료</span></li>
+    </ul>
+  </div>
+
+  <p class="fine">현금과 카드 구분은 안전한 쪽으로 잡은 어림입니다. 시장과 식당이 실제로 카드를 받는지는 확인하지 못했습니다. 병원 약값 65,400엔은 예약 확인 메일의 합계이고, 가승인된 예약금 5,500엔은 이 금액에 포함됩니다. 수령일(12.14)을 넘기면 하루 1,100엔의 보관료가 붙고 7일이 지나면 폐기됩니다. 식사비는 여행 블로그에 나온 가격대를 바탕으로 끼니별로 잡은 어림값입니다.</p>
+  <div class="next"><a href="#schedule">← 일정</a><span class="mono">02 / 06</span><a href="#packing">준비물 →</a></div>
+</section>
+
+<!-- 03 준비물 -->
+<section class="page" id="packing">
+  <div class="head"><span class="no">03</span><h2>준비물</h2><p>챙기면 누르세요. 이 기기에만 저장됩니다.</p></div>
+  <p class="say"><span class="label">Guide</span>이번 예보는 평년보다 춥습니다. 한국의 한파 특보 날처럼 입으세요: 롱패딩, 위 3겹, 아래 2겹, 방수 부츠.</p>
+
+  <div>
+    <h3 style="font-family:var(--display);font-weight:400;font-size:1.7rem;border-bottom:2px solid var(--rule);padding-bottom:8px">얼마나 춥나 <span class="label" style="margin-left:8px">12.7 조회 예보 · 낮 최고 / 최저 · 도</span></h3>
+    <ul class="rows">
+      <li><span>12.12 삿포로<small>약한 눈. 밤 체감 영하 20도</small></span><span class="mono">-4 / -16</span></li>
+      <li><span>12.13 비에이<small>벌판 바람. 제일 따뜻하게 입는 날</small></span><span class="mono">-1 / -12</span></li>
+      <li><span>12.14 오타루<small>눈 확률 92%, 돌풍. 우산보다 모자</small></span><span class="mono">-1 / -7</span></li>
+      <li><span>12.15 아사리가와, 공항<small>눈과 돌풍</small></span><span class="mono">-4 / -12</span></li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="grp"><h3>서류와 돈 <span class="mono">7</span></h3><div class="chk">
+      <label><input type="checkbox" data-c="passport"><span>여권<small>병원 접수에도 필요</small></span></label>
+      <label><input type="checkbox" data-c="eticket"><span>항공권 확인서</span></label>
+      <label><input type="checkbox" data-c="vouchers"><span>숙소 2곳, 투어 확인서</span></label>
+      <label><input type="checkbox" data-c="vjw"><span>Visit Japan Web 등록</span></label>
+      <label><input type="checkbox" data-c="cash"><span>엔화 5만 엔<small>1,000엔 지폐 위주</small></span></label>
+      <label><input type="checkbox" data-c="card"><span>해외 결제 카드 2장</span></label>
+      <label><input type="checkbox" data-c="insurance"><span>여행자 보험</span></label>
+    </div></div>
+    <div class="grp"><h3>추위 <span class="mono">13</span></h3><div class="chk">
+      <label><input type="checkbox" data-c="coat"><span>롱패딩<small>엉덩이를 덮는 길이, 모자 달린 것. 숏패딩과 코트는 부족</small></span></label>
+      <label><input type="checkbox" data-c="inner"><span>발열 내의 + 니트나 플리스<small>실내는 더우니 벗을 수 있는 겹으로</small></span></label>
+      <label><input type="checkbox" data-c="leggings"><span>기모 레깅스나 내복 + 바지<small>청바지 한 겹은 안 됨</small></span></label>
+      <label><input type="checkbox" data-c="hat"><span>귀 덮는 모자</span></label>
+      <label><input type="checkbox" data-c="neck"><span>넥워머나 목도리, 마스크<small>오타루는 돌풍. 얼굴을 가리면 덜 시림</small></span></label>
+      <label><input type="checkbox" data-c="gloves"><span>터치 되는 장갑</span></label>
+      <label><input type="checkbox" data-c="shoes"><span>방수 방한 부츠<small>12월 눈은 젖은 눈</small></span></label>
+      <label><input type="checkbox" data-c="grip"><span>휴대용 아이젠<small>못 구하면 현지 편의점에서 1,000~2,000엔대</small></span></label>
+      <label><input type="checkbox" data-c="socks"><span>두꺼운 양말 여벌</span></label>
+      <label><input type="checkbox" data-c="hotpack"><span>핫팩<small>붙이는 것과 주머니용. 맨살에는 붙이지 않기</small></span></label>
+      <label><input type="checkbox" data-c="sun"><span>선글라스<small>비에이 설원의 눈 반사</small></span></label>
+      <label><input type="checkbox" data-c="bottle"><span>보온 물병</span></label>
+      <label><input type="checkbox" data-c="lip"><span>립밤, 보습제</span></label>
+    </div></div>
+    <div class="grp"><h3>전자기기 <span class="mono">4</span></h3><div class="chk">
+      <label><input type="checkbox" data-c="esim"><span>이심 설치<small>집에서 와이파이로 미리</small></span></label>
+      <label><input type="checkbox" data-c="battery"><span>보조 배터리<small>기내에 들고 타기</small></span></label>
+      <label><input type="checkbox" data-c="plug"><span>110V 돼지코</span></label>
+      <label><input type="checkbox" data-c="cable"><span>충전기, 케이블</span></label>
+    </div></div>
+    <div class="grp"><h3>병원과 온천 <span class="mono">6</span></h3><div class="chk">
+      <label><input type="checkbox" data-c="clinic"><span>병원 위치 저장</span></label>
+      <label><input type="checkbox" data-c="pouch"><span>약 상자용 파우치<small>얼음팩은 넣지 않기</small></span></label>
+      <label><input type="checkbox" data-c="rx"><span>통관 서류, 영수증 넣을 봉투<small>통관 서류는 병원에서 받음</small></span></label>
+      <label><input type="checkbox" data-c="meds"><span>감기약, 소화제, 멀미약</span></label>
+      <label><input type="checkbox" data-c="bag"><span>속옷 여벌, 젖은 것 넣을 비닐</span></label>
+      <label><input type="checkbox" data-c="hair"><span>머리끈, 세면도구</span></label>
+    </div></div>
+  </div>
+  <button class="reset" type="button" data-reset>체크 지우기</button>
+
+  <div>
+    <h3 style="font-family:var(--display);font-weight:400;font-size:1.7rem;border-bottom:2px solid var(--rule);padding-bottom:8px">약은 이렇게</h3>
+    <ol class="med">
+      <li><b>1</b>냉장 박스도 얼음팩도 필요 없습니다.</li>
+      <li><b>2</b>얼면 못 씁니다. 상자째 옷에 감싸 가방 안쪽에.</li>
+      <li><b>3</b>핫팩, 히터, 온천 탈의실에서 멀리.</li>
+      <li><b>4</b>귀국할 땐 기내 가방에, 병원에서 받은 통관 서류와 함께.</li>
+    </ol>
+  </div>
+  <p class="fine">예보는 12월 7일에 조회한 값이라 출발 전날 다시 확인하세요. 제조사 안내로는 30도 이하에서 빛을 가리면 21일까지 실온 보관이 됩니다. 국내 반입은 본인이 처방받은 치료용에 한해 허용된다고 2026년 11월에 보도됐습니다. 수량과 서류는 관세청 고객지원센터(125)에 확인하세요.</p>
+  <div class="next"><a href="#cost">← 비용</a><span class="mono">03 / 06</span><a href="#shopping">지금 살 것 →</a></div>
+</section>
+
+<!-- 04 지금 살 것 -->
+<section class="page" id="shopping">
+  <div class="head"><span class="no">04</span><h2>지금<br>살 것</h2><p>출발은 12일 토요일. 배송받을 물건은 9일 수요일까지 주문하세요.</p></div>
+  <p class="say"><span class="label">Guide</span>세 가지만 고르라면 아이젠, 이심, 환전. 나머지는 삿포로에서 사도 됩니다.</p>
+
+  <div class="when">
+    <div class="grp now"><h3>오늘</h3><span class="label">배송 필요</span><div class="chk">
+      <label><input type="checkbox" data-c="b-grip"><span>휴대용 아이젠 2개<small>도심용 고무 밴드형</small></span></label>
+      <label><input type="checkbox" data-c="b-boots"><span>방수 방한 부츠<small>없는 사람만</small></span></label>
+      <label><input type="checkbox" data-c="b-inner"><span>발열 내의, 기모 레깅스</span></label>
+      <label><input type="checkbox" data-c="b-socks"><span>두꺼운 양말</span></label>
+      <label><input type="checkbox" data-c="b-gloves"><span>터치 장갑, 귀 덮는 모자, 넥워머</span></label>
+      <label><input type="checkbox" data-c="b-plug"><span>110V 돼지코 2개</span></label>
+      <label><input type="checkbox" data-c="b-battery"><span>보조 배터리<small>없는 사람만</small></span></label>
+    </div></div>
+    <div class="grp"><h3>이번 주</h3><span class="label">온라인으로 끝</span><div class="chk">
+      <label><input type="checkbox" data-c="b-consult"><span>12.11 금 11:00 온라인 진료<small>혼자 있는 방에서, 여권 준비, 배경 흐림 금지. 놓치면 5,500엔</small></span></label>
+      <label><input type="checkbox" data-c="b-limit"><span>카드 해외 결제 한도 확인<small>진료 뒤 65,400엔이 결제됨</small></span></label>
+      <label><input type="checkbox" data-c="b-esim"><span>이심 2개<small>*#06#에 EID가 나오면 지원 기기. 7천 원대</small></span></label>
+      <label><input type="checkbox" data-c="b-cash"><span>5만 엔 환전 신청<small>은행 앱 신청, 공항 수령</small></span></label>
+      <label><input type="checkbox" data-c="b-ins"><span>여행자 보험 2명</span></label>
+      <label><input type="checkbox" data-c="b-vjw"><span>Visit Japan Web<small>무료</small></span></label>
+    </div></div>
+    <div class="grp"><h3>가서도 됨</h3><span class="label">동네나 삿포로에서</span><div class="chk">
+      <label><input type="checkbox" data-c="b-hotpack"><span>핫팩 16개<small>하루 2개씩 2명</small></span></label>
+      <label><input type="checkbox" data-c="b-lip"><span>립밤, 핸드크림</span></label>
+      <label><input type="checkbox" data-c="b-meds"><span>상비약</span></label>
+      <label><input type="checkbox" data-c="b-pouch"><span>약 파우치</span></label>
+    </div></div>
+  </div>
+  <button class="reset" type="button" data-reset>체크 지우기</button>
+  <p class="fine">항공권, 숙소 2곳, 버스 투어는 예약을 마친 것으로 보고 뺐습니다. 확인 메일이 모두 있는지 한 번 보세요. 새 신발은 출발 전에 하루 신어 보세요.</p>
+  <div class="next"><a href="#packing">← 준비물</a><span class="mono">04 / 06</span><a href="#food">뭐 먹지 →</a></div>
+</section>
+
+<!-- 05 뭐 먹지 -->
+<section class="page menu" id="food">
+  <div class="head"><span class="no">05</span><h2>뭐<br>먹지</h2><p>정해 둔 메뉴는 없습니다. 그날 기분대로 여기서 고르세요. 값은 1명 기준 엔.</p></div>
+  <p class="say"><span class="label">Guide</span>둘이 하나만 꼭 먹는다면 삿포로에서는 수프카레나 징기스칸, 오타루에서는 해산물. 나머지는 줄이 짧은 집으로.</p>
+
+  <div class="grid2">
+    <div class="grp"><h3>삿포로 <span class="mono">12.12 저녁 · 12.13 저녁</span></h3>
+      <ul class="rows">
+        <li><span>수프카레<span class="tag">대표</span><small>묽은 카레 국물에 채소와 닭다리. 추운 날 첫 끼로</small></span><span class="mono">1,500~2,000</span></li>
+        <li><span>징기스칸<span class="tag">대표</span><small>양고기 숯불구이. 옷에 냄새가 뱁니다</small></span><span class="mono">4,000~5,000</span></li>
+        <li><span>미소라멘<small>삿포로식 된장 라멘. 혼자 빨리 먹기 좋음</small></span><span class="mono">1,000~1,300</span></li>
+        <li><span>스시, 회전초밥<small>홋카이도산 생선. 저녁엔 줄이 깁니다</small></span><span class="mono">3,000~5,000</span></li>
+        <li><span>게 요리<small>코스 위주. 예산을 넘기니 한 끼 몰아 쓸 때</small></span><span class="mono">8,000~</span></li>
+        <li><span>시메 파르페<small>술이나 저녁 뒤에 먹는 밤 파르페. 스스키노</small></span><span class="mono">1,500~2,000</span></li>
+      </ul>
+    </div>
+    <div class="grp"><h3>오타루 <span class="mono">12.14 점심 · 간식</span></h3>
+      <ul class="rows">
+        <li><span>카이센동<span class="tag">대표</span><small>해산물 덮밥. 역 옆 산카쿠 시장. 성게와 게를 올리면 9,000엔대</small></span><span class="mono">3,000~9,000</span></li>
+        <li><span>스시<small>스시야 거리. 점심 세트가 저렴</small></span><span class="mono">3,000~5,000</span></li>
+        <li><span>닭 반 마리 튀김<small>오타루 명물. 해산물이 안 당길 때</small></span><span class="mono">1,500 안팎</span></li>
+        <li><span>앙카케 야키소바<small>걸쭉한 소스를 얹은 볶음면</small></span><span class="mono">1,000 안팎</span></li>
+        <li><span>치즈케이크와 커피<small>사카이마치 거리 카페</small></span><span class="mono">1,000 안팎</span></li>
+        <li><span>어묵, 길거리 간식<small>걸으면서 하나씩</small></span><span class="mono">300~600</span></li>
+      </ul>
+    </div>
+    <div class="grp"><h3>비에이 <span class="mono">12.13 점심</span></h3>
+      <ul class="rows">
+        <li><span>새우튀김 덮밥<small>비에이에서 제일 알려진 메뉴. 예약제인 곳이 많음</small></span><span class="mono">1,500~2,000</span></li>
+        <li><span>카레 우동<small>비에이 지역 메뉴</small></span><span class="mono">1,000~1,300</span></li>
+        <li><span>휴게소 간식<small>우유 소프트아이스크림, 옥수수빵</small></span><span class="mono">400~800</span></li>
+      </ul>
+    </div>
+    <div class="grp"><h3>신치토세 공항 <span class="mono">12.15 점심</span></h3>
+      <ul class="rows">
+        <li><span>라멘<small>국내선 3층 라멘 거리</small></span><span class="mono">1,000~1,300</span></li>
+        <li><span>부타동<small>달큰한 돼지고기 덮밥</small></span><span class="mono">1,300~1,800</span></li>
+        <li><span>카이센동, 스시<small>마지막 해산물. 재료에 따라 크게 오름</small></span><span class="mono">2,500~</span></li>
+        <li><span>소프트아이스크림<small>탑승 전에 하나</small></span><span class="mono">500 안팎</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="fine">수프카레, 징기스칸, 카이센동 값은 여행 블로그에서 확인한 가격대입니다. 나머지는 어림값이고, 가게별 영업시간과 예약 여부는 확인하지 않았습니다. 비에이 점심은 예약한 투어가 서는 곳에 따라 달라집니다. 12.14 저녁과 12.15 아침은 온천 호텔 식사라 고를 것이 없습니다.</p>
+  <div class="next"><a href="#shopping">← 지금 살 것</a><span class="mono">05 / 06</span><a href="#map">지도 →</a></div>
+</section>
+
+<!-- 06 지도 -->
+<section class="page" id="map">
+  <div class="head"><span class="no">06</span><h2>지도</h2><p>날짜를 누르면 그날 가는 곳만 보입니다. 번호는 가는 순서입니다.</p></div>
+
+  <div class="days" role="group" aria-label="날짜 고르기">
+    <button type="button" data-day="all" aria-pressed="true">전체</button>
+    <button type="button" data-day="12" aria-pressed="false">12 토</button>
+    <button type="button" data-day="13" aria-pressed="false">13 일</button>
+    <button type="button" data-day="14" aria-pressed="false">14 월</button>
+    <button type="button" data-day="15" aria-pressed="false">15 화</button>
+  </div>
+  <div id="mapbox" class="mapbox" role="application" aria-label="여행 경로 지도"><p class="mapfail">지도를 불러오지 못했습니다. 인터넷 연결을 확인하세요. 아래 목록의 장소 이름을 누르면 구글 지도로 열립니다.</p></div>
+  <ol class="stops" id="stops"></ol>
+
+  <p class="fine">점을 잇는 선은 순서를 보여 주는 직선이고 실제 길이 아닙니다. 비에이 크리스마스 나무의 위치는 대략이며, 투어가 실제로 서는 곳은 예약한 상품에 따라 다릅니다. 삿포로 숙소는 위치를 몰라 넣지 않았습니다. 지도 © OpenStreetMap 기여자.</p>
+  <div class="next"><a href="#food">← 뭐 먹지</a><span class="mono">06 / 06</span><a href="#cover">표지로</a></div>
+</section>
+
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var ids = ['cover','schedule','cost','packing','shopping','food','map'];
+  var tabs = document.querySelectorAll('nav.idx a');
+  function show(){
+    var id = (location.hash || '').replace('#','');
+    if (ids.indexOf(id) < 0) id = 'cover';
+    ids.forEach(function(x){ document.getElementById(x).classList.toggle('on', x === id); });
+    tabs.forEach(function(a){
+      if (a.getAttribute('href') === '#' + id){ a.setAttribute('aria-current','page'); if (a.scrollIntoView) a.scrollIntoView({block:'nearest',inline:'center'}); }
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', show);
+  window.addEventListener('load', function(){ window.scrollTo(0,0); });
+  /* 지도 */
+  var STOPS = [
+    {d:'12', n:'신치토세 공항', t:'12:45 도착', ll:[42.7878,141.6809]},
+    {d:'12', n:'삿포로역', t:'JR 37분', ll:[43.0687,141.3508]},
+    {d:'12', n:'오도리공원', t:'크리스마스 마켓', ll:[43.0599,141.3475]},
+    {d:'12', n:'스스키노', t:'니카 간판', ll:[43.0554,141.3534]},
+    {d:'13', n:'삿포로', t:'투어 버스 집합', ll:[43.0687,141.3508]},
+    {d:'13', n:'크리스마스 나무', t:'비에이 · 위치는 대략', ll:[43.540,142.450]},
+    {d:'13', n:'탁신관', t:'자작나무 숲', ll:[43.5300,142.4896]},
+    {d:'13', n:'흰수염 폭포', t:'시로가네 온천', ll:[43.4746,142.6392]},
+    {d:'14', n:'유신 내과', t:'09:10 약 수령', ll:[43.0312,141.3277]},
+    {d:'14', n:'삿포로역', t:'JR로 오타루', ll:[43.0687,141.3508]},
+    {d:'14', n:'오타루역', t:'코인 로커, 산카쿠 시장', ll:[43.1972,140.9942]},
+    {d:'14', n:'오르골당', t:'기타이치홀 옆', ll:[43.1906,141.0078]},
+    {d:'14', n:'오타루 운하', t:'15:30', ll:[43.2020,141.0006]},
+    {d:'14', n:'아사리 클라세 호텔', t:'17:05 버스로', ll:[43.1450,141.0408]},
+    {d:'15', n:'아사리 클라세 호텔', t:'09:11 버스', ll:[43.1450,141.0408]},
+    {d:'15', n:'오타루칫코역', t:'JR 74분', ll:[43.1809,141.0277]},
+    {d:'15', n:'신치토세 공항', t:'14:05 출발', ll:[42.7878,141.6809]}
+  ];
+  var DAYS = ['12','13','14','15'], map = null, layer = null, curDay = 'all';
+  var stopsEl = document.getElementById('stops');
+  function listFor(day){ return STOPS.filter(function(s){ return day === 'all' || s.d === day; }); }
+  function renderList(){
+    var html = '', count = {};
+    listFor(curDay).forEach(function(s){
+      count[s.d] = (count[s.d] || 0) + 1;
+      var q = encodeURIComponent(s.ll[0] + ',' + s.ll[1]);
+      html += '<li><span class="no">' + s.d + '<i>' + count[s.d] + '</i></span><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + s.n + '<small>' + s.t + '</small></a></li>';
+    });
+    stopsEl.innerHTML = html;
+  }
+  function draw(){
+    if (!map) return;
+    layer.clearLayers();
+    var pts = [];
+    DAYS.forEach(function(d){
+      if (curDay !== 'all' && curDay !== d) return;
+      var line = [];
+      STOPS.filter(function(s){ return s.d === d; }).forEach(function(s, i){
+        line.push(s.ll); pts.push(s.ll);
+        L.marker(s.ll, {icon: L.divIcon({className:'pin', html:'<b>' + (i + 1) + '</b>', iconSize:[26,26], iconAnchor:[13,13]}), title: s.n})
+          .bindPopup('<strong>12.' + d + ' · ' + (i + 1) + '</strong> ' + s.n + '<br>' + s.t).addTo(layer);
+      });
+      L.polyline(line, {color: getComputedStyle(document.documentElement).getPropertyValue('--pop').trim() || '#1f3cff', weight: 3, opacity: .8, dashArray: '2 7'}).addTo(layer);
+    });
+    if (pts.length) map.fitBounds(pts, {padding: [36, 36], maxZoom: 14});
+  }
+  function initMap(){
+    if (map){ map.invalidateSize(); draw(); return; }
+    if (!window.L) return;
+    var box = document.getElementById('mapbox');
+    box.innerHTML = '';
+    map = L.map(box, {scrollWheelZoom: false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap 기여자'}).addTo(map);
+    layer = L.layerGroup().addTo(map);
+    draw();
+  }
+  document.querySelectorAll('.days button').forEach(function(b){
+    b.addEventListener('click', function(){
+      curDay = b.getAttribute('data-day');
+      document.querySelectorAll('.days button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      renderList(); draw();
+    });
+  });
+  renderList();
+  function mapIfShown(){ if (document.getElementById('map').classList.contains('on')) setTimeout(initMap, 60); }
+  window.addEventListener('hashchange', mapIfShown);
+  window.addEventListener('load', mapIfShown);
+  mapIfShown();
+  show();
+
+  var store = {
+    get:function(k){ try{ return localStorage.getItem('sapporo-guide:'+k); }catch(e){ return null; } },
+    set:function(k,v){ try{ localStorage.setItem('sapporo-guide:'+k, v); }catch(e){} },
+    del:function(k){ try{ localStorage.removeItem('sapporo-guide:'+k); }catch(e){} }
+  };
+  document.querySelectorAll('input[type=checkbox][data-c]').forEach(function(b){
+    var k = b.getAttribute('data-c');
+    b.checked = store.get(k) === '1';
+    b.addEventListener('change', function(){ store.set(k, b.checked ? '1' : '0'); });
+  });
+  document.querySelectorAll('button[data-reset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.closest('.page').querySelectorAll('input[type=checkbox][data-c]').forEach(function(b){ b.checked = false; store.del(b.getAttribute('data-c')); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
