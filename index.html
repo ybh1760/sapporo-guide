@@ -115,8 +115,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .big .k{font-size:.9rem;font-weight:600}
 .split{display:flex;height:56px;border:2px solid var(--rule)}
 .split span{display:flex;align-items:center;padding:0 14px;font-weight:800;font-size:.95rem;white-space:nowrap;overflow:hidden}
-.split .cash{width:32%;background:var(--ink);color:var(--sheet)}
-.split .card{width:68%;background:var(--tint);color:var(--ink)}
+.split .cash{width:36%;background:var(--ink);color:var(--sheet)}
+.split .card{width:64%;background:var(--tint);color:var(--ink)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .cols h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--rule);padding-bottom:8px}
 .cols h3 .mono{font-size:1rem}
@@ -243,10 +243,10 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
 
   <ol class="toc">
     <li><a href="#schedule"><span class="n">01</span><span class="h">일정<span class="d">날짜별 시간표</span></span><span class="arrow">→</span></a></li>
-    <li><a href="#cost"><span class="n">02</span><span class="h">비용<span class="d">환전 5만 엔, 나머지는 카드</span></span><span class="arrow">→</span></a></li>
+    <li><a href="#cost"><span class="n">02</span><span class="h">비용<span class="d">환전 6만 엔, 나머지는 카드</span></span><span class="arrow">→</span></a></li>
     <li><a href="#packing"><span class="n">03</span><span class="h">준비물<span class="d">체크리스트 41개</span></span><span class="arrow">→</span></a></li>
     <li><a href="#shopping"><span class="n">04</span><span class="h">지금 살 것<span class="d">오늘 주문할 것부터</span></span><span class="arrow">→</span></a></li>
-    <li><a href="#food"><span class="n">05</span><span class="h">뭐 먹지<span class="d">정해 둔 메뉴는 없습니다. 고르는 목록</span></span><span class="arrow">→</span></a></li>
+    <li><a href="#food"><span class="n">05</span><span class="h">뭐 먹지<span class="d">스시, 미소라멘, 카이센동. 정한 메뉴와 후보</span></span><span class="arrow">→</span></a></li>
     <li><a href="#map"><span class="n">06</span><span class="h">지도<span class="d">날짜별로 가는 곳</span></span><span class="arrow">→</span></a></li>
   </ol>
 </section>
@@ -288,10 +288,10 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
       <li><time>오후</time><span class="w">사계채의 언덕<small>40분 · 눈썰매와 알파카는 선택, 이용료 별도. 안 되는 날은 청의 호수로 대체</small></span></li>
       <li><time>오후</time><span class="w">이와미자와 휴게소<small>10~15분</small></span></li>
       <li class="fix"><time>18:00</time><span class="w">TV타워 아래 도착<small>도로 상황에 따라 늦어질 수 있음</small></span></li>
-      <li><time>18:30</time><span class="w">저녁 식사<small>오도리와 스스키노가 걸어서 갈 거리</small></span></li>
+      <li><time>18:30</time><span class="w">삿포로 라멘 골목에서 미소라멘<small>스스키노의 원조 라멘 요코초 · TV타워에서 걸어서 12분 · 좁은 가게들이라 현금 준비</small></span></li>
     </ol>
     <p class="say"><span class="label">Guide</span>집합 장소가 숙소 바로 앞이라 7시 20분에 나서면 됩니다. 버스에서 내리기 전에 핫팩을 뜯고 장갑을 끼세요.</p>
-    <aside class="bud" aria-label="이날 예산"><span class="label">이날 예산 · 2명</span><span class="v">16,340<em>엔</em></span><ul><li><span>지하철</span><span>840</span></li><li><span>아침</span><span>1,500</span></li><li><span>점심</span><span>4,000</span></li><li><span>저녁</span><span>10,000</span></li><li class="paid"><span>눈썰매, 알파카</span><span>선택 · 별도</span></li><li class="paid"><span>버스 투어</span><span>결제 완료</span></li></ul><div class="pay"><span>현금 4,840</span><span>카드 11,500</span></div></aside>
+    <aside class="bud" aria-label="이날 예산"><span class="label">이날 예산 · 2명</span><span class="v">9,840<em>엔</em></span><ul><li><span>지하철</span><span>840</span></li><li><span>아침</span><span>1,500</span></li><li><span>점심<small>준페이</small></span><span>4,000</span></li><li><span>저녁<small>미소라멘</small></span><span>3,500</span></li><li class="paid"><span>눈썰매, 알파카</span><span>선택 · 별도</span></li><li class="paid"><span>버스 투어</span><span>결제 완료</span></li></ul><div class="pay"><span>현금 8,340</span><span>카드 1,500</span></div></aside>
   </article>
 
   <article class="day">
@@ -329,7 +329,7 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
     <aside class="bud" aria-label="이날 예산"><span class="label">이날 예산 · 2명</span><span class="v">8,460<em>엔</em></span><ul><li><span>주오버스</span><span>820</span></li><li><span>JR</span><span>3,640</span></li><li><span>점심</span><span>4,000</span></li><li class="paid"><span>조식</span><span>숙박 포함</span></li></ul><div class="pay"><span>현금 4,460</span><span>카드 4,000</span></div></aside>
   </article>
 
-  <p class="fine">시각에 "쯤"이 붙지 않은 것처럼 보여도 파란 시각 외에는 어림입니다. 주오버스 시각은 4~11월 평일 시간표 기준이라, 12월 시간표를 오타루역이나 호텔에서 한 번 확인하세요. 날짜별 예산은 2명 합계이고 네 날을 더하면 65,340엔입니다. 약값 65,400엔을 더하면 02 비용의 130,740엔과 같습니다.</p>
+  <p class="fine">시각에 "쯤"이 붙지 않은 것처럼 보여도 파란 시각 외에는 어림입니다. 주오버스 시각은 4~11월 평일 시간표 기준이라, 12월 시간표를 오타루역이나 호텔에서 한 번 확인하세요. 날짜별 예산은 2명 합계이고 네 날을 더하면 58,840엔입니다. 약값 65,400엔을 더하면 02 비용의 124,240엔과 같습니다.</p>
   <div class="next"><a href="#cover">← 표지</a><span class="mono">01 / 06</span><a href="#cost">비용 →</a></div>
 </section>
 
@@ -338,29 +338,29 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
   <div class="head"><span class="no">02</span><h2>비용</h2><p>2명 기준. 항공권과 버스 투어는 이미 결제해서 뺐습니다.</p></div>
 
   <div class="big">
-    <div class="pop"><span class="label">환전할 돈</span><span class="v">5<em>만 엔</em></span><span class="k">약 41만 8천 원. 현금 몫 41,340엔 + 예비 8,660엔</span></div>
-    <div><span class="label">전체 예산</span><span class="v mono" style="font-family:var(--display)">173<em>만 원</em></span><span class="k">숙소 3박 + 현지 지출 + 약값 + 이심</span></div>
+    <div class="pop"><span class="label">환전할 돈</span><span class="v">6<em>만 엔</em></span><span class="k">약 50만 2천 원. 현금 몫 44,840엔 + 예비 15,160엔</span></div>
+    <div><span class="label">전체 예산</span><span class="v mono" style="font-family:var(--display)">168<em>만 원</em></span><span class="k">숙소 3박 + 현지 지출 + 약값 + 이심</span></div>
   </div>
 
   <div>
-    <p class="label" style="margin-bottom:8px">현지 지출과 약값 130,740엔</p>
-    <div class="split" role="img" aria-label="현금 32퍼센트, 카드 68퍼센트"><span class="cash">현금 32%</span><span class="card">카드 68%</span></div>
+    <p class="label" style="margin-bottom:8px">현지 지출과 약값 124,240엔</p>
+    <div class="split" role="img" aria-label="현금 36퍼센트, 카드 64퍼센트"><span class="cash">현금 36%</span><span class="card">카드 64%</span></div>
   </div>
 
   <div class="cols">
     <div>
-      <h3>현금 <span class="mono">41,340엔</span></h3>
+      <h3>현금 <span class="mono">44,840엔</span></h3>
       <ul class="rows">
         <li><span>JR과 지하철<small>교통카드도 가능</small></span><span class="mono">10,300</span></li>
-        <li><span>식사비 현금 몫<small>시장, 노점, 작은 가게</small></span><span class="mono">28,000</span></li>
+        <li><span>식사비 현금 몫<small>오타루 시장, 라멘 골목, 준페이, 마켓</small></span><span class="mono">31,500</span></li>
         <li><span>주오버스<small>410엔 × 2명 × 2번</small></span><span class="mono">1,640</span></li>
         <li><span>코인 로커<small>100엔 동전</small></span><span class="mono">1,400</span></li>
       </ul>
     </div>
     <div>
-      <h3>카드 <span class="mono">89,400엔</span></h3>
+      <h3>카드 <span class="mono">79,400엔</span></h3>
       <ul class="rows">
-        <li><span>식사비 카드 몫<small>식당, 공항, 편의점</small></span><span class="mono">24,000</span></li>
+        <li><span>식사비 카드 몫<small>토리톤 스시, 공항, 편의점</small></span><span class="mono">14,000</span></li>
         <li><span>병원 약값<small>3개월 치 61,000 + 통관 서류 3,300 + 보관비 1,100. 12.11 온라인 진료 뒤 등록 카드로 결제. 호텔 배송으로 바꾸면서 달라진 금액은 반영 전</small></span><span class="mono">65,400</span></li>
       </ul>
       <p class="say" style="margin-top:22px"><span class="label">Guide</span>1,000엔 지폐를 넉넉히. 도착해서 편의점에서 한 번 계산하면 100엔 동전이 생깁니다.</p>
@@ -368,21 +368,21 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
   </div>
 
   <div>
-    <h3 style="font-family:var(--display);font-weight:400;font-size:1.7rem;border-bottom:2px solid var(--rule);padding-bottom:8px">식사비 <span class="label" style="margin-left:8px">2명 · 52,000엔 · 메뉴는 정하지 않음</span></h3>
+    <h3 style="font-family:var(--display);font-weight:400;font-size:1.7rem;border-bottom:2px solid var(--rule);padding-bottom:8px">식사비 <span class="label" style="margin-left:8px">2명 · 45,500엔 · 메뉴 확정</span></h3>
     <ul class="rows">
       <li><span>12.12 저녁<small>토리톤 스시</small></span><span class="mono">7,000</span></li>
       <li><span>12.12 밤 간식<small>크리스마스 마켓</small></span><span class="mono">3,000</span></li>
-      <li><span>12.13 아침<small>간단히</small></span><span class="mono">1,500</span></li>
-      <li><span>12.13 점심<small>투어 중</small></span><span class="mono">4,000</span></li>
-      <li><span>12.13 저녁<small>제일 넉넉하게 잡은 끼니</small></span><span class="mono">10,000</span></li>
-      <li><span>12.14 아침<small>간단히</small></span><span class="mono">1,500</span></li>
-      <li><span>12.14 점심<small>시장 해산물 덮밥을 넉넉하게. 1명 9,000엔</small></span><span class="mono">18,000</span></li>
+      <li><span>12.13 아침<small>편의점</small></span><span class="mono">1,500</span></li>
+      <li><span>12.13 점심<small>준페이 식당 새우튀김 덮밥 · 예약 완료</small></span><span class="mono">4,000</span></li>
+      <li><span>12.13 저녁<small>라멘 골목 미소라멘. 1명 1,200엔 안팎에 교자나 맥주</small></span><span class="mono">3,500</span></li>
+      <li><span>12.14 아침<small>편의점</small></span><span class="mono">1,500</span></li>
+      <li><span>12.14 점심<small>오타루 산카쿠 시장 카이센동. 1명 9,000엔</small></span><span class="mono">18,000</span></li>
       <li><span>12.14 간식과 카페</span><span class="mono">3,000</span></li>
       <li><span>12.14 저녁, 12.15 아침</span><span class="mono">숙박 포함</span></li>
-      <li><span>12.15 점심<small>공항</small></span><span class="mono">4,000</span></li>
-      <li class="sum"><span>합계</span><span class="mono">52,000</span></li>
+      <li><span>12.15 점심<small>공항. 아직 안 정한 유일한 끼니</small></span><span class="mono">4,000</span></li>
+      <li class="sum"><span>합계</span><span class="mono">45,500</span></li>
     </ul>
-    <p class="say" style="margin-top:18px"><span class="label">Guide</span>끼니마다 이 금액 안에서 그날 먹고 싶은 걸 고르면 됩니다. 후보는 <a href="#food">05 뭐 먹지</a>에.</p>
+    <p class="say" style="margin-top:18px"><span class="label">Guide</span>스시, 새우튀김 덮밥, 미소라멘, 카이센동, 가이세키. 남은 선택은 마지막 날 공항 점심 하나입니다. 자세한 건 <a href="#food">05 뭐 먹지</a>에.</p>
   </div>
 
   <div>
@@ -390,10 +390,10 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
     <ul class="rows">
       <li><span>삿포로 숙소 2박<small>더 로열 파크 캔버스. 금액은 다른 호텔의 11월 조회값이라 실제 결제액과 다름</small></span><span class="mono">338,478</span></li>
       <li><span>아사리 클라세 호텔 1박<small>저녁·아침 포함, 11월 조회값</small></span><span class="mono">288,329</span></li>
-      <li><span>현지 지출<small>130,740엔 · 100엔 = 836원. 이 중 약값 65,400엔</small></span><span class="mono">1,092,986</span></li>
+      <li><span>현지 지출<small>124,240엔 · 100엔 = 836원. 이 중 약값 65,400엔</small></span><span class="mono">1,038,646</span></li>
       <li><span>이심 × 2</span><span class="mono">15,000</span></li>
-      <li class="sum"><span>합계</span><span class="mono">1,734,793</span></li>
-      <li><span>예비 현금<small>8,660엔. 숙박세와 입욕세도 여기서</small></span><span class="mono">72,398</span></li>
+      <li class="sum"><span>합계</span><span class="mono">1,680,453</span></li>
+      <li><span>예비 현금<small>15,160엔. 숙박세와 입욕세, 유니클로 밖의 자잘한 지출</small></span><span class="mono">126,738</span></li>
       <li><span>항공권, 버스 투어</span><span class="mono">결제 완료</span></li>
     </ul>
   </div>
@@ -425,7 +425,7 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
       <label><input type="checkbox" data-c="passcopy"><span>여권 사진면 사본<small>휴대폰 사진과 종이 한 장</small></span></label>
       <label><input type="checkbox" data-c="coin"><span>동전 지갑<small>로커와 버스에 100엔 동전</small></span></label>
       <label><input type="checkbox" data-c="vjw"><span>Visit Japan Web 등록</span></label>
-      <label><input type="checkbox" data-c="cash"><span>엔화 5만 엔<small>1,000엔 지폐 위주</small></span></label>
+      <label><input type="checkbox" data-c="cash"><span>엔화 6만 엔<small>1,000엔 지폐 위주</small></span></label>
       <label><input type="checkbox" data-c="card"><span>해외 결제 카드 2장</span></label>
       <label><input type="checkbox" data-c="insurance"><span>여행자 보험</span></label>
     </div></div>
@@ -505,7 +505,7 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
       <label><input type="checkbox" data-c="b-consult"><span>12.11 금 11:00 온라인 진료<small>혼자 있는 방에서, 여권 준비, 배경 흐림 금지. 놓치면 5,500엔</small></span></label>
       <label><input type="checkbox" data-c="b-limit"><span>카드 해외 결제 한도 확인<small>진료 뒤 65,400엔이 결제됨</small></span></label>
       <label><input type="checkbox" data-c="b-esim"><span>이심 2개<small>*#06#에 EID가 나오면 지원 기기. 7천 원대</small></span></label>
-      <label><input type="checkbox" data-c="b-cash"><span>5만 엔 환전 신청<small>은행 앱 신청, 공항 수령</small></span></label>
+      <label><input type="checkbox" data-c="b-cash"><span>6만 엔 환전 신청<small>은행 앱 신청, 공항 수령</small></span></label>
       <label><input type="checkbox" data-c="b-ins"><span>여행자 보험 2명</span></label>
       <label><input type="checkbox" data-c="b-vjw"><span>Visit Japan Web<small>무료</small></span></label>
     </div></div>
@@ -523,15 +523,15 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
 
 <!-- 05 뭐 먹지 -->
 <section class="page menu" id="food">
-  <div class="head"><span class="no">05</span><h2>뭐<br>먹지</h2><p>정해 둔 메뉴는 없습니다. 그날 기분대로 여기서 고르세요. 값은 1명 기준 엔.</p></div>
-  <p class="say"><span class="label">Guide</span>둘이 하나만 꼭 먹는다면 삿포로에서는 수프카레나 징기스칸, 오타루에서는 해산물. 나머지는 줄이 짧은 집으로.</p>
+  <div class="head"><span class="no">05</span><h2>뭐<br>먹지</h2><p>끼니는 거의 정해졌습니다. 파란 태그가 먹기로 한 메뉴, 나머지는 바꾸고 싶을 때의 후보입니다. 값은 1명 기준 엔.</p></div>
+  <p class="say"><span class="label">Guide</span>12일 토리톤 스시, 13일 준페이와 미소라멘, 14일 카이센동과 가이세키. 고를 것은 15일 공항 점심뿐입니다.</p>
 
   <div class="grid2">
     <div class="grp"><h3>삿포로 <span class="mono">12.12 저녁 · 12.13 저녁</span></h3>
       <ul class="rows">
-        <li><span>수프카레<span class="tag">대표</span><small>묽은 카레 국물에 채소와 닭다리. 추운 날 첫 끼로</small></span><span class="mono">1,500~2,000</span></li>
-        <li><span>징기스칸<span class="tag">대표</span><small>양고기 숯불구이. 옷에 냄새가 뱁니다</small></span><span class="mono">4,000~5,000</span></li>
-        <li><span>미소라멘<small>삿포로식 된장 라멘. 혼자 빨리 먹기 좋음</small></span><span class="mono">1,000~1,300</span></li>
+        <li><span>수프카레<small>묽은 카레 국물에 채소와 닭다리. 추운 날 첫 끼로</small></span><span class="mono">1,500~2,000</span></li>
+        <li><span>징기스칸<small>양고기 숯불구이. 옷에 냄새가 뱁니다</small></span><span class="mono">4,000~5,000</span></li>
+        <li><span>미소라멘<span class="tag">12.13 저녁</span><small>스스키노 라멘 골목. 삿포로식 된장 라멘, 버터와 옥수수 토핑이 이 동네 방식</small></span><span class="mono">1,000~1,300</span></li>
         <li><span>스시, 회전초밥<span class="tag">12.12 저녁</span><small>토리톤 스시 기타8조 고세이점. 번호표를 뽑고 기다리는 방식, 예약 불가</small></span><span class="mono">3,000~5,000</span></li>
         <li><span>게 요리<small>코스 위주. 예산을 넘기니 한 끼 몰아 쓸 때</small></span><span class="mono">8,000~</span></li>
         <li><span>시메 파르페<small>술이나 저녁 뒤에 먹는 밤 파르페. 스스키노</small></span><span class="mono">1,500~2,000</span></li>
@@ -539,7 +539,7 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
     </div>
     <div class="grp"><h3>오타루 <span class="mono">12.14 점심 · 간식</span></h3>
       <ul class="rows">
-        <li><span>카이센동<span class="tag">대표</span><small>해산물 덮밥. 역 옆 산카쿠 시장. 성게와 게를 올리면 9,000엔대</small></span><span class="mono">3,000~9,000</span></li>
+        <li><span>카이센동<span class="tag">12.14 점심</span><small>해산물 덮밥. 역 옆 산카쿠 시장. 성게와 게를 올리면 9,000엔대</small></span><span class="mono">3,000~9,000</span></li>
         <li><span>스시<small>스시야 거리. 점심 세트가 저렴</small></span><span class="mono">3,000~5,000</span></li>
         <li><span>닭 반 마리 튀김<small>오타루 명물. 해산물이 안 당길 때</small></span><span class="mono">1,500 안팎</span></li>
         <li><span>앙카케 야키소바<small>걸쭉한 소스를 얹은 볶음면</small></span><span class="mono">1,000 안팎</span></li>
@@ -619,6 +619,7 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
     {d:'13', n:'탁신관', t:'자작나무 숲 40분', ll:[43.5300,142.4896]},
     {d:'13', n:'흰수염 폭포', t:'20분', ll:[43.4746,142.6392]},
     {d:'13', n:'사계채의 언덕', t:'눈썰매, 알파카 40분', ll:[43.5281,142.4660]},
+    {d:'13', n:'삿포로 라멘 골목', t:'18:30 미소라멘 · 스스키노', ll:[43.0546,141.3536]},
     {d:'14', n:'숙소', t:'08:30 체크아웃', ll:[43.0604,141.3560]},
     {d:'14', n:'삿포로역', t:'JR로 오타루', ll:[43.0687,141.3508]},
     {d:'14', n:'오타루역', t:'코인 로커, 산카쿠 시장', ll:[43.1972,140.9942]},
