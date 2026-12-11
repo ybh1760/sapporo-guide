@@ -244,7 +244,7 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
   <ol class="toc">
     <li><a href="#schedule"><span class="n">01</span><span class="h">일정<span class="d">날짜별 시간표</span></span><span class="arrow">→</span></a></li>
     <li><a href="#cost"><span class="n">02</span><span class="h">비용<span class="d">환전 5만 엔, 나머지는 카드</span></span><span class="arrow">→</span></a></li>
-    <li><a href="#packing"><span class="n">03</span><span class="h">준비물<span class="d">체크리스트 30개</span></span><span class="arrow">→</span></a></li>
+    <li><a href="#packing"><span class="n">03</span><span class="h">준비물<span class="d">체크리스트 41개</span></span><span class="arrow">→</span></a></li>
     <li><a href="#shopping"><span class="n">04</span><span class="h">지금 살 것<span class="d">오늘 주문할 것부터</span></span><span class="arrow">→</span></a></li>
     <li><a href="#food"><span class="n">05</span><span class="h">뭐 먹지<span class="d">정해 둔 메뉴는 없습니다. 고르는 목록</span></span><span class="arrow">→</span></a></li>
     <li><a href="#map"><span class="n">06</span><span class="h">지도<span class="d">날짜별로 가는 곳</span></span><span class="arrow">→</span></a></li>
@@ -416,16 +416,18 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
   </div>
 
   <div class="grid2">
-    <div class="grp"><h3>서류와 돈 <span class="mono">7</span></h3><div class="chk">
+    <div class="grp"><h3>서류와 돈 <span class="mono">9</span></h3><div class="chk">
       <label><input type="checkbox" data-c="passport"><span>여권<small>병원 접수에도 필요</small></span></label>
       <label><input type="checkbox" data-c="eticket"><span>항공권 확인서</span></label>
-      <label><input type="checkbox" data-c="vouchers"><span>숙소 2곳, 투어 확인서</span></label>
+      <label><input type="checkbox" data-c="vouchers"><span>숙소 2곳, 투어, 병원 예약 확인서<small>화면 캡처로도 저장</small></span></label>
+      <label><input type="checkbox" data-c="passcopy"><span>여권 사진면 사본<small>휴대폰 사진과 종이 한 장</small></span></label>
+      <label><input type="checkbox" data-c="coin"><span>동전 지갑<small>로커와 버스에 100엔 동전</small></span></label>
       <label><input type="checkbox" data-c="vjw"><span>Visit Japan Web 등록</span></label>
       <label><input type="checkbox" data-c="cash"><span>엔화 5만 엔<small>1,000엔 지폐 위주</small></span></label>
       <label><input type="checkbox" data-c="card"><span>해외 결제 카드 2장</span></label>
       <label><input type="checkbox" data-c="insurance"><span>여행자 보험</span></label>
     </div></div>
-    <div class="grp"><h3>추위 <span class="mono">13</span></h3><div class="chk">
+    <div class="grp"><h3>추위 <span class="mono">14</span></h3><div class="chk">
       <label><input type="checkbox" data-c="coat"><span>롱패딩<small>엉덩이를 덮는 길이, 모자 달린 것. 숏패딩과 코트는 부족</small></span></label>
       <label><input type="checkbox" data-c="inner"><span>발열 내의 + 니트나 플리스<small>실내는 더우니 벗을 수 있는 겹으로</small></span></label>
       <label><input type="checkbox" data-c="leggings"><span>기모 레깅스나 내복 + 바지<small>청바지 한 겹은 안 됨</small></span></label>
@@ -433,26 +435,37 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
       <label><input type="checkbox" data-c="neck"><span>넥워머나 목도리, 마스크<small>오타루는 돌풍. 얼굴을 가리면 덜 시림</small></span></label>
       <label><input type="checkbox" data-c="gloves"><span>터치 되는 장갑</span></label>
       <label><input type="checkbox" data-c="shoes"><span>방수 방한 부츠<small>12월 눈은 젖은 눈</small></span></label>
+      <label><input type="checkbox" data-c="spray"><span>방수 스프레이<small>선택. 부츠가 방수가 아니면 출발 전에 뿌리기</small></span></label>
       <label><input type="checkbox" data-c="grip"><span>휴대용 아이젠<small>못 구하면 현지 편의점에서 1,000~2,000엔대</small></span></label>
       <label><input type="checkbox" data-c="socks"><span>두꺼운 양말 여벌</span></label>
-      <label><input type="checkbox" data-c="hotpack"><span>핫팩<small>붙이는 것과 주머니용. 맨살에는 붙이지 않기</small></span></label>
+      <label><input type="checkbox" data-c="hotpack"><span>핫팩<small>붙이는 것, 주머니용, 발용. 맨살에는 붙이지 않기</small></span></label>
       <label><input type="checkbox" data-c="sun"><span>선글라스<small>비에이 설원의 눈 반사</small></span></label>
       <label><input type="checkbox" data-c="bottle"><span>보온 물병</span></label>
-      <label><input type="checkbox" data-c="lip"><span>립밤, 보습제</span></label>
+      <label><input type="checkbox" data-c="lip"><span>립밤, 보습제, 선크림<small>호텔은 건조하고 설원은 반사가 셈</small></span></label>
     </div></div>
-    <div class="grp"><h3>전자기기 <span class="mono">4</span></h3><div class="chk">
+    <div class="grp"><h3>전자기기 <span class="mono">6</span></h3><div class="chk">
       <label><input type="checkbox" data-c="esim"><span>이심 설치<small>집에서 와이파이로 미리</small></span></label>
       <label><input type="checkbox" data-c="battery"><span>보조 배터리<small>기내에 들고 타기</small></span></label>
       <label><input type="checkbox" data-c="plug"><span>110V 돼지코</span></label>
       <label><input type="checkbox" data-c="cable"><span>충전기, 케이블</span></label>
+      <label><input type="checkbox" data-c="multi"><span>멀티 충전기나 멀티탭<small>선택. 호텔 콘센트가 두세 개뿐</small></span></label>
+      <label><input type="checkbox" data-c="apps"><span>지도와 번역 앱<small>구글 지도에 숙소·병원·집합 장소 저장, 파파고</small></span></label>
     </div></div>
     <div class="grp"><h3>병원과 온천 <span class="mono">6</span></h3><div class="chk">
       <label><input type="checkbox" data-c="clinic"><span>병원 위치 저장</span></label>
-      <label><input type="checkbox" data-c="pouch"><span>약 상자용 파우치<small>얼음팩은 넣지 않기</small></span></label>
-      <label><input type="checkbox" data-c="rx"><span>통관 서류, 영수증 넣을 봉투<small>통관 서류는 병원에서 받음</small></span></label>
-      <label><input type="checkbox" data-c="meds"><span>감기약, 소화제, 멀미약</span></label>
-      <label><input type="checkbox" data-c="bag"><span>속옷 여벌, 젖은 것 넣을 비닐</span></label>
-      <label><input type="checkbox" data-c="hair"><span>머리끈, 세면도구</span></label>
+      <label><input type="checkbox" data-c="pouch"><span>보냉 가방 2개<small>지퍼형, 각자 하나. 12펜 묶음은 14 × 15.5 × 18cm</small></span></label>
+      <label><input type="checkbox" data-c="rx"><span>통관 서류, 영수증 넣을 봉투<small>통관 서류는 병원에서 받음. 각자 본인 이름으로</small></span></label>
+      <label><input type="checkbox" data-c="meds"><span>감기약, 소화제, 멀미약, 평소 먹는 약</span></label>
+      <label><input type="checkbox" data-c="bag"><span>젖은 것 넣을 비닐, 지퍼백</span></label>
+      <label><input type="checkbox" data-c="hair"><span>머리끈<small>수건은 호텔에 있음</small></span></label>
+    </div></div>
+    <div class="grp"><h3>옷과 세면 <span class="mono">6</span></h3><div class="chk">
+      <label><input type="checkbox" data-c="under"><span>속옷, 양말 3일 치</span></label>
+      <label><input type="checkbox" data-c="pajama"><span>잠옷이나 실내복</span></label>
+      <label><input type="checkbox" data-c="wash"><span>세면도구, 화장품<small>기내로 들면 100ml 이하 용기를 지퍼백 하나에</small></span></label>
+      <label><input type="checkbox" data-c="tissue"><span>손수건, 휴대용 티슈<small>일본 화장실에는 손 닦는 종이가 없는 곳이 많음</small></span></label>
+      <label><input type="checkbox" data-c="fold"><span>접이식 보조 가방<small>기념품용. 부치는 짐은 1명 15kg</small></span></label>
+      <label><input type="checkbox" data-c="slipper"><span>실내 슬리퍼<small>선택. 객실에 없는 호텔이 늘고 있음</small></span></label>
     </div></div>
   </div>
   <button class="reset" type="button" data-reset>체크 지우기</button>
@@ -460,10 +473,10 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
   <div>
     <h3 style="font-family:var(--display);font-weight:400;font-size:1.7rem;border-bottom:2px solid var(--rule);padding-bottom:8px">약은 이렇게</h3>
     <ol class="med">
-      <li><b>1</b>냉장 박스도 얼음팩도 필요 없습니다.</li>
+      <li><b>1</b>지퍼 달린 보냉 가방에 넣습니다. 더위가 아니라 영하의 추위를 막는 용도라 얼음팩은 없어도 됩니다.</li>
       <li><b>2</b>얼면 못 씁니다. 상자째 옷에 감싸 가방 안쪽에.</li>
       <li><b>3</b>핫팩, 히터, 온천 탈의실에서 멀리.</li>
-      <li><b>4</b>귀국할 땐 기내 가방에, 병원에서 받은 통관 서류와 함께.</li>
+      <li><b>4</b>귀국할 땐 각자 자기 몫을 자기 기내 가방에, 본인 이름의 통관 서류와 함께.</li>
     </ol>
   </div>
   <p class="fine">예보는 12월 7일에 조회한 값이라 출발 전날 다시 확인하세요. 제조사 안내로는 30도 이하에서 빛을 가리면 21일까지 실온 보관이 됩니다. 국내 반입은 본인이 처방받은 치료용에 한해 허용된다고 2026년 11월에 보도됐습니다. 수량과 서류는 관세청 고객지원센터(125)에 확인하세요.</p>
@@ -484,6 +497,7 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
       <label><input type="checkbox" data-c="b-gloves"><span>터치 장갑, 귀 덮는 모자, 넥워머</span></label>
       <label><input type="checkbox" data-c="b-plug"><span>110V 돼지코 2개</span></label>
       <label><input type="checkbox" data-c="b-battery"><span>보조 배터리<small>없는 사람만</small></span></label>
+      <label><input type="checkbox" data-c="b-cooler"><span>보냉 가방 2개<small>다이소 도시락 가방 코너. 8L 지퍼형이면 넉넉</small></span></label>
     </div></div>
     <div class="grp"><h3>이번 주</h3><span class="label">온라인으로 끝</span><div class="chk">
       <label><input type="checkbox" data-c="b-consult"><span>12.11 금 11:00 온라인 진료<small>혼자 있는 방에서, 여권 준비, 배경 흐림 금지. 놓치면 5,500엔</small></span></label>
@@ -497,7 +511,7 @@ button.reset:hover{background:var(--ink);color:var(--sheet)}
       <label><input type="checkbox" data-c="b-hotpack"><span>핫팩 16개<small>하루 2개씩 2명</small></span></label>
       <label><input type="checkbox" data-c="b-lip"><span>립밤, 핸드크림</span></label>
       <label><input type="checkbox" data-c="b-meds"><span>상비약</span></label>
-      <label><input type="checkbox" data-c="b-pouch"><span>약 파우치</span></label>
+      <label><input type="checkbox" data-c="b-pouch"><span>동전 지갑, 손수건</span></label>
     </div></div>
   </div>
   <button class="reset" type="button" data-reset>체크 지우기</button>
